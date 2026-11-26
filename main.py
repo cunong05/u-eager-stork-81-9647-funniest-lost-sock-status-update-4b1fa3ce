@@ -19,6 +19,14 @@ def main() -> None:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    # Read back and verify: the file must hold exactly the entry line.
+    with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != ENTRY:
+        raise SystemExit(
+            f"Verification failed: /output/entry.txt does not match ENTRY "
+            f"(wrote {len(written)} chars, expected {len(ENTRY)})."
+        )
     print(f"Wrote {len(ENTRY)} characters to {OUTPUT_PATH}")
 
 
